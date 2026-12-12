@@ -18,7 +18,7 @@
 
 ## 4. Application
 
-- [ ] 4.1 `GetTimeDepositsUseCase` and `UpdateBalancesUseCase` services plus bean wiring; verify with unit tests on an in-memory fake repository
+- [x] 4.1 `GetTimeDepositsUseCase` and `UpdateBalancesUseCase` services plus bean wiring; verify with unit tests on an in-memory fake repository
 
 ## 5. Web
 
