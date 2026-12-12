@@ -1,11 +1,10 @@
 package org.ikigaidigital.adapter.out.persistence;
 
-import org.ikigaidigital.domain.TimeDeposit;
-import org.ikigaidigital.domain.Withdrawal;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
+import org.ikigaidigital.domain.TimeDeposit;
+import org.ikigaidigital.domain.Withdrawal;
 
 final class TimeDepositMapper {
 

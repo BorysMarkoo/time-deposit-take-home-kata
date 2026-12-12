@@ -1,10 +1,9 @@
 package org.ikigaidigital.application.service;
 
-import org.ikigaidigital.application.port.out.TimeDepositRepository;
-import org.ikigaidigital.domain.TimeDeposit;
-
 import java.util.List;
 import java.util.function.Consumer;
+import org.ikigaidigital.application.port.out.TimeDepositRepository;
+import org.ikigaidigital.domain.TimeDeposit;
 
 class InMemoryTimeDepositRepository implements TimeDepositRepository {
 

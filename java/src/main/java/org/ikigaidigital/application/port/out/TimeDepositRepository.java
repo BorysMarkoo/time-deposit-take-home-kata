@@ -1,9 +1,8 @@
 package org.ikigaidigital.application.port.out;
 
-import org.ikigaidigital.domain.TimeDeposit;
-
 import java.util.List;
 import java.util.function.Consumer;
+import org.ikigaidigital.domain.TimeDeposit;
 
 public interface TimeDepositRepository {
 

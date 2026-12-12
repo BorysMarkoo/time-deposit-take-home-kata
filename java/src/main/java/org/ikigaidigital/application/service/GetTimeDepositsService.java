@@ -1,10 +1,9 @@
 package org.ikigaidigital.application.service;
 
+import java.util.List;
 import org.ikigaidigital.application.port.in.GetTimeDepositsUseCase;
 import org.ikigaidigital.application.port.out.TimeDepositRepository;
 import org.ikigaidigital.domain.TimeDeposit;
-
-import java.util.List;
 
 public class GetTimeDepositsService implements GetTimeDepositsUseCase {
 

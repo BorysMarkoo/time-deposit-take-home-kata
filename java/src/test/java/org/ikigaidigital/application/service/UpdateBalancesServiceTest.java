@@ -1,14 +1,13 @@
 package org.ikigaidigital.application.service;
 
-import org.ikigaidigital.domain.TimeDeposit;
-import org.ikigaidigital.domain.TimeDepositCalculator;
-import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
-
-import static org.assertj.core.api.Assertions.assertThat;
+import org.ikigaidigital.domain.TimeDeposit;
+import org.ikigaidigital.domain.TimeDepositCalculator;
+import org.junit.jupiter.api.Test;
 
 class UpdateBalancesServiceTest {
 
