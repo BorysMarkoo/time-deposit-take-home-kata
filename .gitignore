@@ -11,5 +11,6 @@ package-lock.json
 yarn-error.log
 npm-debug.log*
 *.iml
-*.DotSettings.user.claude/
+*.DotSettings.user
+.claude/
 .agents/
