@@ -23,4 +23,4 @@ Claude Opus 5.5 (both agents).
 
 ## Cost
 
-TODO(candidate): fill in subscription/cost
+Claude Pro subscription, €21.96/month (flat fee, no separate API spend). Exact token count not tracked; the orchestrating desktop session used roughly 170k context tokens, and the cloud session is covered by the same subscription.
