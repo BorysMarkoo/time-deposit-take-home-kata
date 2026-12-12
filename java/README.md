@@ -104,6 +104,11 @@ The calculator never reads `lastInterestAppliedDate`, so every POST adds one mor
 date that was already applied, and also when two instances run the update at the same time. This is the
 production behaviour and is kept on purpose (see `ASSUMPTIONS.md`); a test documents it.
 
-Suggested fix, once the business agrees: skip deposits whose `lastInterestAppliedDate` already covers the run
-(idempotency guard), and let only one instance run the update at a time with a distributed lock (ShedLock or a
-PostgreSQL advisory lock).
+**Combined with chunking, a retry after a failure double-pays.** Each chunk commits on its own, and the update is
+not idempotent. If a run fails part-way (database error, instance killed) and is retried, the deposits in the chunks
+that were already committed get interest a second time; only the remaining deposits are paid once.
+
+Suggested fix: skip deposits whose `lastInterestAppliedDate` already equals `asOfDate` (this makes a retry resume
+where the failed run stopped), and let only one instance run the update at a time with a distributed lock (ShedLock
+or a PostgreSQL advisory lock). It is not implemented because the calculator's behaviour must stay unchanged, and
+it does add interest again today; changing that is a business decision.

@@ -18,4 +18,5 @@
 - **Out-of-range paging or a malformed date returns 400** with Spring's default error body. Invalid input handling
   is not required, so nothing more is added.
 - **A failed balance update keeps the chunks already committed.** Each chunk is its own transaction so large tables
-  stay manageable; the brief says nothing about all-or-nothing updates.
+  stay manageable. As updates are not idempotent, retrying after such a failure pays interest twice to the deposits in
+  committed chunks; this is accepted for now (see Known risk in `java/README.md`).
