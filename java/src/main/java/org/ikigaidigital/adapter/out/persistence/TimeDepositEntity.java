@@ -7,7 +7,7 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** Row of {@code timeDeposits}. Field names equal the column names. */
+/** Field names are the quoted camelCase column names (see the naming settings in application.yml). */
 @Entity
 @Table(name = "timeDeposits")
 class TimeDepositEntity {
@@ -20,7 +20,6 @@ class TimeDepositEntity {
     private BigDecimal balance;
 
     protected TimeDepositEntity() {
-        // for JPA
     }
 
     Integer getId() {

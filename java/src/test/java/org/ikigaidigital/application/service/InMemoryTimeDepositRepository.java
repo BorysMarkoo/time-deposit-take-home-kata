@@ -6,7 +6,6 @@ import org.ikigaidigital.domain.TimeDeposit;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Test double for the outbound port: keeps deposits in a list, ordered as given. */
 class InMemoryTimeDepositRepository implements TimeDepositRepository {
 
     private final List<TimeDeposit> deposits;

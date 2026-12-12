@@ -7,7 +7,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 
-/** Converts between JPA entities and the domain model. */
 final class TimeDepositMapper {
 
     private TimeDepositMapper() {
@@ -23,7 +22,7 @@ final class TimeDepositMapper {
                 withdrawals.stream().map(TimeDepositMapper::toDomain).toList());
     }
 
-    /** Copies the fields an interest run can change; the balance is stored in cents, half-up. */
+    /** The domain balance is a double; it is stored rounded to cents, half-up. */
     static void copyInterestFields(TimeDeposit deposit, TimeDepositEntity entity) {
         entity.setBalance(BigDecimal.valueOf(deposit.getBalance()).setScale(2, RoundingMode.HALF_UP));
         entity.setLastInterestAppliedDate(deposit.getLastInterestAppliedDate());

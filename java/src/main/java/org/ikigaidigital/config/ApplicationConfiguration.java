@@ -11,11 +11,10 @@ import org.springframework.context.annotation.Configuration;
 
 import java.time.Clock;
 
-/** Wires the framework-free domain and application classes as Spring beans. */
+/** Domain and application classes stay framework-free, so their beans are declared here. */
 @Configuration(proxyBeanMethods = false)
 class ApplicationConfiguration {
 
-    /** "Today" is the date of this clock in the server's time zone. */
     @Bean
     Clock clock() {
         return Clock.systemDefaultZone();

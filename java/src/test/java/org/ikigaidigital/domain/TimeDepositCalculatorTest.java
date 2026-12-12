@@ -9,10 +9,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * Characterization tests: they pin the behaviour of the calculator as it runs in production.
- * Every expected value is a literal taken from running the original, unmodified code.
- */
+/** Characterization tests: every expected value was taken from running the original, unmodified code. */
 class TimeDepositCalculatorTest {
 
     private static final LocalDate OPENED = LocalDate.of(2024, 1, 1);
@@ -130,10 +127,7 @@ class TimeDepositCalculatorTest {
         assertThat(unknown.getBalance()).isEqualTo(10000.00);
     }
 
-    /**
-     * Known behaviour, kept on purpose: the calculator never reads lastInterestAppliedDate,
-     * so a second run for the same date adds interest again (see ASSUMPTIONS.md).
-     */
+    /** Kept on purpose: lastInterestAppliedDate is never read, so interest is paid again (see ASSUMPTIONS.md). */
     @Test
     void secondRunForTheSameDateCompoundsInterestAgain() {
         LocalDate asOfDate = OPENED.plusDays(60);

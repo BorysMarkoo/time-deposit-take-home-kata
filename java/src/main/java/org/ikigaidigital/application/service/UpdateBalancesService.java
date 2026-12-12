@@ -7,10 +7,7 @@ import org.ikigaidigital.domain.TimeDepositCalculator;
 import java.time.Clock;
 import java.time.LocalDate;
 
-/**
- * Runs the existing calculator over all deposits. The repository hands them over in chunks;
- * that is safe because every deposit is calculated on its own. Without a date, "today" comes from the clock.
- */
+/** Chunking is safe because every deposit is calculated on its own. */
 public class UpdateBalancesService implements UpdateBalancesUseCase {
 
     private final TimeDepositRepository repository;

@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DataJpaTest(properties = "spring.jpa.properties.hibernate.generate_statistics=true")
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @Import(TestcontainersConfiguration.class)
-// The adapter manages its own transactions; the test must not wrap them in one.
+// The adapter commits its own chunks, so the test must not wrap it in a transaction.
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 class TimeDepositPersistenceAdapterTest {
 

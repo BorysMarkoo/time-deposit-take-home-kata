@@ -2,7 +2,6 @@ package org.ikigaidigital.domain.plan;
 
 import org.ikigaidigital.domain.TimeDeposit;
 
-/** 1% a year, once the deposit is older than 30 days. */
 public class BasicPlan implements InterestPlan {
 
     @Override

@@ -8,9 +8,9 @@ import java.util.List;
 
 interface SpringDataTimeDepositRepository extends JpaRepository<TimeDepositEntity, Integer> {
 
-    /** One page ordered by id; returns a List, so no extra count query is run. */
+    /** Returns a List rather than a Page, so no extra count query is run. */
     List<TimeDepositEntity> findAllByOrderByIdAsc(Pageable pageable);
 
-    /** Keyset pagination: the next {@code limit} deposits after {@code id}. */
+    /** Keyset pagination: stays fast on deep pages, unlike OFFSET. */
     List<TimeDepositEntity> findByIdGreaterThanOrderByIdAsc(int id, Limit limit);
 }

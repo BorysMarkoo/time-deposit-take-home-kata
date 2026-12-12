@@ -46,10 +46,7 @@ class TimeDepositPersistenceAdapter implements TimeDepositRepository {
         }
     }
 
-    /**
-     * Loads, updates and (on commit, as one JDBC batch) stores the next chunk.
-     * Returns the id to continue after, or null when there is nothing left.
-     */
+    /** Runs in its own transaction; the changes are flushed on commit as one JDBC batch. Returns null when done. */
     private Integer updateChunk(int afterId, Consumer<List<TimeDeposit>> update) {
         List<TimeDepositEntity> entities = depositRepository.findByIdGreaterThanOrderByIdAsc(afterId, Limit.of(chunkSize));
         if (entities.isEmpty()) {
@@ -63,7 +60,7 @@ class TimeDepositPersistenceAdapter implements TimeDepositRepository {
         return entities.size() < chunkSize ? null : entities.get(entities.size() - 1).getId();
     }
 
-    /** Maps deposits in order, loading all their withdrawals with a single query. */
+    /** Loads the withdrawals of all given deposits in one query (no N+1). */
     private List<TimeDeposit> toDomain(List<TimeDepositEntity> entities) {
         if (entities.isEmpty()) {
             return List.of();

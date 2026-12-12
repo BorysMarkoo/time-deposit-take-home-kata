@@ -7,10 +7,7 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/**
- * Row of {@code withdrawals}. {@code timeDepositId} is a plain column, not a JPA association,
- * so withdrawals are only loaded when asked for (in one query per page or chunk).
- */
+/** {@code timeDepositId} is a plain column, not a JPA association, so withdrawals load only when asked for. */
 @Entity
 @Table(name = "withdrawals")
 class WithdrawalEntity {
@@ -22,7 +19,6 @@ class WithdrawalEntity {
     private LocalDate date;
 
     protected WithdrawalEntity() {
-        // for JPA
     }
 
     Integer getId() {

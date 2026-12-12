@@ -12,10 +12,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Adds one month of interest to each deposit. The interest rule is chosen by plan type;
- * unknown plan types (matched case-sensitively) earn nothing.
- */
+/** Plan types are matched case-sensitively; unknown ones earn nothing. */
 public class TimeDepositCalculator {
 
     private static final InterestPlan NO_INTEREST = (deposit, ageInDays) -> 0;

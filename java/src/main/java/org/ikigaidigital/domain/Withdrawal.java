@@ -3,6 +3,6 @@ package org.ikigaidigital.domain;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** Money taken out of a time deposit. Stored and returned; not used by the interest calculation. */
+/** Not used by the interest calculation, which ignores withdrawals. */
 public record Withdrawal(int id, BigDecimal amount, LocalDate date) {
 }
