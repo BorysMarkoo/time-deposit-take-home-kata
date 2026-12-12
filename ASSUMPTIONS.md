@@ -20,3 +20,8 @@
 - **A failed balance update keeps the chunks already committed.** Each chunk is its own transaction so large tables
   stay manageable. As updates are not idempotent, retrying after such a failure pays interest twice to the deposits in
   committed chunks; this is accepted for now (see Known risk in `java/README.md`).
+- **Authentication and authorization are out of scope** for the kata, so both endpoints are open. In production the
+  balance-update POST must not be publicly reachable: it moves money and is not idempotent, so it would sit behind an
+  API gateway and accept only the scheduler's service identity.
+- **Swagger UI is for development only.** In production it would be switched off with a profile
+  (`springdoc.swagger-ui.enabled=false`).
