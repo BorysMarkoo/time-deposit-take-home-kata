@@ -45,9 +45,10 @@ class TimeDepositPersistenceAdapter implements TimeDepositRepository {
         }
     }
 
-    /** Runs in its own transaction; the changes are flushed on commit as one JDBC batch. Returns null when done. */
+    /** Runs in its own transaction; changes are flushed on commit as one JDBC batch. Returns null when done. */
     private Integer updateChunk(int afterId, Consumer<List<TimeDeposit>> update) {
-        List<TimeDepositEntity> entities = depositRepository.findByIdGreaterThanOrderByIdAsc(afterId, Limit.of(chunkSize));
+        List<TimeDepositEntity> entities =
+                depositRepository.findByIdGreaterThanOrderByIdAsc(afterId, Limit.of(chunkSize));
         if (entities.isEmpty()) {
             return null;
         }
@@ -69,7 +70,8 @@ class TimeDepositPersistenceAdapter implements TimeDepositRepository {
                 .findByTimeDepositIdInOrderByIdAsc(ids).stream()
                 .collect(Collectors.groupingBy(WithdrawalEntity::getTimeDepositId));
         return entities.stream()
-                .map(entity -> TimeDepositMapper.toDomain(entity, withdrawalsByDeposit.getOrDefault(entity.getId(), List.of())))
+                .map(entity -> TimeDepositMapper.toDomain(
+                        entity, withdrawalsByDeposit.getOrDefault(entity.getId(), List.of())))
                 .toList();
     }
 }

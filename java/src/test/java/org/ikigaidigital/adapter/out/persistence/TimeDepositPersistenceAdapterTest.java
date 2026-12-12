@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import jakarta.persistence.EntityManagerFactory;
 import java.math.BigDecimal;
+import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,7 +61,7 @@ class TimeDepositPersistenceAdapterTest {
     }
 
     @Test
-    void findPageMapsDepositsWithTheirWithdrawals() {
+    void mapsDepositsWithTheirWithdrawals() {
         List<TimeDeposit> deposits = adapter(500).findPage(0, 10);
 
         assertThat(deposits).extracting(TimeDeposit::getId).containsExactly(1, 2, 3);
@@ -78,14 +79,14 @@ class TimeDepositPersistenceAdapterTest {
     }
 
     @Test
-    void findPageReturnsOnlyTheRequestedPage() {
+    void returnsOnlyTheRequestedPage() {
         List<TimeDeposit> deposits = adapter(500).findPage(1, 2);
 
         assertThat(deposits).extracting(TimeDeposit::getId).containsExactly(3);
     }
 
     @Test
-    void findPageLoadsWithdrawalsOfAllDepositsInOneQuery() {
+    void loadsWithdrawalsOfAWholePageInOneQuery() {
         Statistics statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
         statistics.clear();
 
@@ -98,7 +99,7 @@ class TimeDepositPersistenceAdapterTest {
 
     @ParameterizedTest(name = "chunk size {0}")
     @ValueSource(ints = {1, 2, 1000})
-    void updateAllStoresTheSameResultsWhateverTheChunkSize(int chunkSize) {
+    void storesTheSameBalancesWhateverTheChunkSize(int chunkSize) {
         List<Integer> chunkSizes = new ArrayList<>();
 
         adapter(chunkSize).updateAll(chunk -> {
@@ -109,15 +110,15 @@ class TimeDepositPersistenceAdapterTest {
         assertThat(chunkSizes).allSatisfy(size -> assertThat(size).isLessThanOrEqualTo(chunkSize));
         assertThat(chunkSizes.stream().mapToInt(Integer::intValue).sum()).isEqualTo(3);
         assertThat(storedRow(1)).containsEntry("balance", new BigDecimal("10008.33"))
-                .containsEntry("lastInterestAppliedDate", java.sql.Date.valueOf(AS_OF));
+                .containsEntry("lastInterestAppliedDate", Date.valueOf(AS_OF));
         assertThat(storedRow(2)).containsEntry("balance", new BigDecimal("10025.00"))
-                .containsEntry("lastInterestAppliedDate", java.sql.Date.valueOf(AS_OF));
+                .containsEntry("lastInterestAppliedDate", Date.valueOf(AS_OF));
         assertThat(storedRow(3)).containsEntry("balance", new BigDecimal("10041.67"))
-                .containsEntry("lastInterestAppliedDate", java.sql.Date.valueOf(AS_OF));
+                .containsEntry("lastInterestAppliedDate", Date.valueOf(AS_OF));
     }
 
     @Test
-    void updateAllWritesAChunkAsOneJdbcBatch() {
+    void writesAChunkAsOneJdbcBatch() {
         Statistics statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
         statistics.clear();
 
@@ -130,7 +131,7 @@ class TimeDepositPersistenceAdapterTest {
     }
 
     @Test
-    void updateAllPassesWithdrawalsToTheUpdate() {
+    void passesWithdrawalsToTheUpdate() {
         List<Integer> withdrawalCounts = new ArrayList<>();
 
         adapter(500).updateAll(chunk -> chunk.forEach(d -> withdrawalCounts.add(d.getWithdrawals().size())));
@@ -139,14 +140,15 @@ class TimeDepositPersistenceAdapterTest {
     }
 
     @Test
-    void updateAllStoresBalanceRoundedHalfUpToCents() {
+    void storesBalanceRoundedHalfUpToCents() {
         adapter(500).updateAll(chunk -> chunk.forEach(d -> d.setBalance(d.getBalance() + 0.005)));
 
         assertThat(storedRow(1)).containsEntry("balance", new BigDecimal("10000.01"));
     }
 
     private TimeDepositPersistenceAdapter adapter(int chunkSize) {
-        return new TimeDepositPersistenceAdapter(depositRepository, withdrawalRepository, transactionManager, chunkSize);
+        return new TimeDepositPersistenceAdapter(
+                depositRepository, withdrawalRepository, transactionManager, chunkSize);
     }
 
     private Map<String, Object> storedRow(int id) {
@@ -154,8 +156,10 @@ class TimeDepositPersistenceAdapterTest {
                 "SELECT \"balance\", \"lastInterestAppliedDate\" FROM \"timeDeposits\" WHERE \"id\" = ?", id);
     }
 
-    private void insertDeposit(int id, String planType, String balance, String openedDate, String lastInterestAppliedDate) {
-        jdbc.update("INSERT INTO \"timeDeposits\" (\"id\", \"planType\", \"balance\", \"openedDate\", \"lastInterestAppliedDate\") "
+    private void insertDeposit(
+            int id, String planType, String balance, String openedDate, String lastInterestAppliedDate) {
+        jdbc.update("INSERT INTO \"timeDeposits\" "
+                        + "(\"id\", \"planType\", \"balance\", \"openedDate\", \"lastInterestAppliedDate\") "
                         + "VALUES (?, ?, ?, ?, ?)",
                 id, planType, new BigDecimal(balance), LocalDate.parse(openedDate),
                 lastInterestAppliedDate == null ? null : LocalDate.parse(lastInterestAppliedDate));

@@ -55,7 +55,8 @@ class TimeDepositController {
     @ApiResponse(responseCode = "204", description = "All balances updated")
     @ApiResponse(responseCode = "400", description = "asOfDate is not a YYYY-MM-DD date")
     void updateBalances(
-            @Parameter(description = "As-of date (YYYY-MM-DD). Defaults to today on the server.", example = "2024-06-30")
+            @Parameter(description = "As-of date (YYYY-MM-DD). Defaults to today on the server.",
+                    example = "2024-06-30")
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate asOfDate) {
         updateBalances.updateBalances(asOfDate);
     }
