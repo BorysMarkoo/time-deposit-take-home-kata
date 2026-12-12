@@ -27,7 +27,7 @@
 ## 6. End to end and docs
 
 - [x] 6.1 `@SpringBootTest` + Testcontainers test: seed, POST, GET, literal balances; verify `./mvnw verify` passes
-- [ ] 6.2 Write `ASSUMPTIONS.md`, `AI_USAGE.md` and the run/Swagger/curl section of the README; verify the documented commands work
+- [x] 6.2 Write `ASSUMPTIONS.md`, `AI_USAGE.md` and the run/Swagger/curl section of the README; verify the documented commands work
 
 ## Workflow follow-up
 
