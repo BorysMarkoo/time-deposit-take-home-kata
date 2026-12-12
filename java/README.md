@@ -47,7 +47,7 @@ Exactly two business endpoints (plus Swagger UI and `/actuator/health`):
 3. Expand **POST /api/time-deposits/balance-updates**, click **Try it out**, enter `2024-06-30` as `asOfDate`
    (or leave it empty for today), then **Execute**. The response code is **204**.
 4. Run the GET again: deposits 1–3 have new balances and `lastInterestAppliedDate` = `2024-06-30`.
-   Executing the POST again adds interest again (see Known risk).
+   Executing the POST again adds interest again (see "Double interest" in `ASSUMPTIONS.md`).
 
 The OpenAPI contract itself is at <http://localhost:8080/v3/api-docs>.
 
@@ -97,19 +97,5 @@ and pass unchanged after the refactor.
   Chunking is safe because each deposit is calculated on its own; a test proves chunk sizes 1, 2 and 1000 store
   the same balances.
 - **Not built (next steps):** run the update as an async or scheduled batch job (return 202) for very large tables;
-  use a read replica for GET; guard against concurrent runs (below).
-
-## Known risk: double interest
-
-The calculator never reads `lastInterestAppliedDate`, so every POST adds one more month of interest – also for a
-date that was already applied, and also when two instances run the update at the same time. This is the
-production behaviour and is kept on purpose (see `ASSUMPTIONS.md`); a test documents it.
-
-**Combined with chunking, a retry after a failure double-pays.** Each chunk commits on its own, and the update is
-not idempotent. If a run fails part-way (database error, instance killed) and is retried, the deposits in the chunks
-that were already committed get interest a second time; only the remaining deposits are paid once.
-
-Suggested fix: skip deposits whose `lastInterestAppliedDate` already equals `asOfDate` (this makes a retry resume
-where the failed run stopped), and let only one instance run the update at a time with a distributed lock (ShedLock
-or a PostgreSQL advisory lock). It is not implemented because the calculator's behaviour must stay unchanged, and
-it does add interest again today; changing that is a business decision.
+  use a read replica for GET; guard against concurrent runs and retries (see "Double interest" in
+  [`../ASSUMPTIONS.md`](../ASSUMPTIONS.md)).
