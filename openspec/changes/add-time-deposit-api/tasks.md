@@ -22,7 +22,7 @@
 
 ## 5. Web
 
-- [ ] 5.1 Controller, DTOs and OpenAPI annotations for the two endpoints; verify with `@WebMvcTest` (JSON shape, explicit date, default date from a fixed clock, paging limits)
+- [x] 5.1 Controller, DTOs and OpenAPI annotations for the two endpoints; verify with `@WebMvcTest` (JSON shape, explicit date, default date from a fixed clock, paging limits)
 
 ## 6. End to end and docs
 
