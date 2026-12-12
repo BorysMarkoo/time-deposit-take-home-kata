@@ -1,35 +1,40 @@
 package org.ikigaidigital.domain;
 
+import org.ikigaidigital.domain.plan.BasicPlan;
+import org.ikigaidigital.domain.plan.InterestPlan;
+import org.ikigaidigital.domain.plan.PremiumPlan;
+import org.ikigaidigital.domain.plan.StudentPlan;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Map;
 
+/**
+ * Adds one month of interest to each deposit. The interest rule is chosen by plan type;
+ * unknown plan types (matched case-sensitively) earn nothing.
+ */
 public class TimeDepositCalculator {
-    public void updateBalance(List<TimeDeposit> xs, LocalDate asOfDate) {
-        for (int i = 0; i < xs.size(); i++) {
-            double interest = 0;
-            long age = ChronoUnit.DAYS.between(xs.get(i).getOpenedDate(), asOfDate);
 
-            if (age > 30) {
-                if (xs.get(i).getPlanType().equals("student")) {
-                    if (age < 366) {
-                        interest += xs.get(i).getBalance() * 0.03 / 12;
-                    }
-                } else if (xs.get(i).getPlanType().equals("premium")) {
-                    if (age > 45) {
-                        interest += xs.get(i).getBalance() * 0.05 / 12;
-                    }
-                } else if (xs.get(i).getPlanType().equals("basic")) {
-                    interest += xs.get(i).getBalance() * 0.01 / 12;
-                }
-            }
+    private static final InterestPlan NO_INTEREST = (deposit, ageInDays) -> 0;
 
-            double a2d = xs.get(i).getBalance() + (new BigDecimal(interest).setScale(2, RoundingMode.HALF_UP)).doubleValue();
-            xs.get(i).setBalance(a2d);
+    private final Map<String, InterestPlan> plans = Map.of(
+            "basic", new BasicPlan(),
+            "student", new StudentPlan(),
+            "premium", new PremiumPlan());
+
+    public void updateBalance(List<TimeDeposit> deposits, LocalDate asOfDate) {
+        for (TimeDeposit deposit : deposits) {
+            long age = ChronoUnit.DAYS.between(deposit.getOpenedDate(), asOfDate);
+            double interest = plans.getOrDefault(deposit.getPlanType(), NO_INTEREST)
+                    .monthlyInterest(deposit, age);
+
+            double roundedInterest = new BigDecimal(interest).setScale(2, RoundingMode.HALF_UP).doubleValue();
+            deposit.setBalance(deposit.getBalance() + roundedInterest);
             if (interest > 0) {
-                xs.get(i).setLastInterestAppliedDate(asOfDate);
+                deposit.setLastInterestAppliedDate(asOfDate);
             }
         }
     }
