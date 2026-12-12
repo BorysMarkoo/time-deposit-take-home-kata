@@ -2,19 +2,19 @@
 
 ## 1. Pin the calculator
 
-- [ ] 1.1 Add characterization tests for the original calculator (age boundaries, unknown plan, HALF_UP, `lastInterestAppliedDate`, several deposits, two runs) with literal balances; verify `./mvnw test` passes against the untouched code
-- [ ] 1.2 Move the starter classes into `org.ikigaidigital.domain` (package change only); verify the tests still pass
-- [ ] 1.3 Refactor the calculator to one `InterestPlan` per plan type; verify the unchanged characterization tests pass
+- [x] 1.1 Add characterization tests for the original calculator (age boundaries, unknown plan, HALF_UP, `lastInterestAppliedDate`, several deposits, two runs) with literal balances; verify `./mvnw test` passes against the untouched code
+- [x] 1.2 Move the starter classes into `org.ikigaidigital.domain` (package change only); verify the tests still pass
+- [x] 1.3 Refactor the calculator to one `InterestPlan` per plan type; verify the unchanged characterization tests pass
 
 ## 2. Project setup
 
-- [ ] 2.1 Turn `java/` into a Spring Boot 3 app with the Maven Wrapper, `docker-compose.yml` and application config; verify `./mvnw test` passes
+- [x] 2.1 Turn `java/` into a Spring Boot 3 app with the Maven Wrapper, `docker-compose.yml` and application config; verify `./mvnw test` passes
 
 ## 3. Persistence
 
-- [ ] 3.1 Flyway `V1` schema and `V2` seed; add `Withdrawal` to the domain; verify with a Testcontainers test that the seed loads
-- [ ] 3.2 JPA entities, repositories, mapper and adapter `findPage` loading withdrawals in one query; verify mapping, paging and statement count in an integration test
-- [ ] 3.3 Adapter `updateAll` with keyset chunks, per-chunk transactions and JDBC batching; verify chunk sizes 1, 2 and 1000 store identical balances
+- [x] 3.1 Flyway `V1` schema and `V2` seed; add `Withdrawal` to the domain; verify the schema with the adapter test (Hibernate `validate`) and the seed with the end-to-end test
+- [x] 3.2 JPA entities, repositories, mapper and adapter `findPage` loading withdrawals in one query; verify mapping, paging and statement count in an integration test
+- [x] 3.3 Adapter `updateAll` with keyset chunks, per-chunk transactions and JDBC batching; verify chunk sizes 1, 2 and 1000 store identical balances
 
 ## 4. Application
 
