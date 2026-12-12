@@ -13,10 +13,11 @@ docker compose up -d
 ```
 
 ```bash
-./mvnw spring-boot:run
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local
 ```
 
-The database is created and seeded by Flyway on start-up (6 deposits: each plan type, an old student
+Flyway creates the tables on start-up. The `local` profile also loads sample data from `db/seed`
+(without it, as in production, the tables stay empty): 6 deposits: each plan type, an old student
 deposit, a young premium deposit, an unknown `gold` plan, and 3 withdrawals).
 Stop with `Ctrl+C`, then `docker compose down -v` to remove the database.
 

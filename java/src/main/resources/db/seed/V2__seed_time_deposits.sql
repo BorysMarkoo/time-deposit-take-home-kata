@@ -1,4 +1,4 @@
--- Sample data for local use. Ids 1..6 are assigned in insert order on a fresh database.
+-- Sample data, loaded only with the "local" profile. Ids 1..6 are assigned in insert order on a fresh database.
 INSERT INTO "timeDeposits" ("planType", "openedDate", "lastInterestAppliedDate", "balance")
 VALUES ('basic',   '2024-01-01', NULL, 10000.00),   -- 1: earns 1%
        ('student', '2024-03-01', NULL, 5000.00),    -- 2: earns 3%

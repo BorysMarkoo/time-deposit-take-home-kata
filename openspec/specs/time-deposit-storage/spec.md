@@ -17,11 +17,12 @@ referencing `timeDeposits.id`, `amount`, `date`). Money columns hold 2 decimal p
 - **THEN** both tables exist with these columns
 
 ### Requirement: Seed data
-A fresh database SHALL contain sample deposits covering `basic`, `student`, `premium` and an
-unknown plan type, with some withdrawals. Seeding SHALL NOT be an endpoint.
+A fresh database started with the `local` profile SHALL contain sample deposits covering `basic`, `student`, `premium` and an
+unknown plan type, with some withdrawals. Seeding SHALL NOT be an endpoint and SHALL NOT run
+without that profile.
 
 #### Scenario: Seeded deposits
-- **WHEN** a client lists deposits on a fresh database
+- **WHEN** a client lists deposits on a fresh database with the `local` profile
 - **THEN** each plan type, an unknown type and some withdrawals are present
 
 ### Requirement: Persisted balance precision

@@ -1,0 +1,4 @@
+# Local development: also load the sample data from db/seed (never in production).
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed
