@@ -1,11 +1,12 @@
 package org.ikigaidigital.adapter.in.web;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import org.ikigaidigital.domain.TimeDeposit;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.List;
-import org.ikigaidigital.domain.TimeDeposit;
 
 @Schema(name = "TimeDeposit")
 record TimeDepositResponse(

@@ -1,15 +1,16 @@
 package org.ikigaidigital.domain;
 
+import org.ikigaidigital.domain.plan.BasicPlan;
+import org.ikigaidigital.domain.plan.InterestPlan;
+import org.ikigaidigital.domain.plan.PremiumPlan;
+import org.ikigaidigital.domain.plan.StudentPlan;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
-import org.ikigaidigital.domain.plan.BasicPlan;
-import org.ikigaidigital.domain.plan.InterestPlan;
-import org.ikigaidigital.domain.plan.PremiumPlan;
-import org.ikigaidigital.domain.plan.StudentPlan;
 
 /** Plan types are matched case-sensitively; unknown ones earn nothing. */
 public class TimeDepositCalculator {

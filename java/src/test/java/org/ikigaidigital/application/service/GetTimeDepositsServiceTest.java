@@ -1,10 +1,11 @@
 package org.ikigaidigital.application.service;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
-import java.time.LocalDate;
 import org.ikigaidigital.domain.TimeDeposit;
 import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 class GetTimeDepositsServiceTest {
 

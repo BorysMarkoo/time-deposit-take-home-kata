@@ -1,9 +1,10 @@
 package org.ikigaidigital.adapter.in.web;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import org.ikigaidigital.domain.Withdrawal;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import org.ikigaidigital.domain.Withdrawal;
 
 @Schema(name = "Withdrawal")
 record WithdrawalResponse(

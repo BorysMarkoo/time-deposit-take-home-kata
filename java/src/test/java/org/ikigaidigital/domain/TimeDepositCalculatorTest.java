@@ -1,12 +1,13 @@
 package org.ikigaidigital.domain;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
-import java.time.LocalDate;
-import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 /** Characterization tests: every expected value was taken from running the original, unmodified code. */
 class TimeDepositCalculatorTest {

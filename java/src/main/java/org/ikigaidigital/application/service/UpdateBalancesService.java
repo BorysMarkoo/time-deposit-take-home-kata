@@ -1,10 +1,11 @@
 package org.ikigaidigital.application.service;
 
-import java.time.Clock;
-import java.time.LocalDate;
 import org.ikigaidigital.application.port.in.UpdateBalancesUseCase;
 import org.ikigaidigital.application.port.out.TimeDepositRepository;
 import org.ikigaidigital.domain.TimeDepositCalculator;
+
+import java.time.Clock;
+import java.time.LocalDate;
 
 /** Chunking is safe because every deposit is calculated on its own. */
 public class UpdateBalancesService implements UpdateBalancesUseCase {

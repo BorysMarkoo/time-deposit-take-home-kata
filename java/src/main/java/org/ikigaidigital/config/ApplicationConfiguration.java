@@ -1,6 +1,5 @@
 package org.ikigaidigital.config;
 
-import java.time.Clock;
 import org.ikigaidigital.application.port.in.GetTimeDepositsUseCase;
 import org.ikigaidigital.application.port.in.UpdateBalancesUseCase;
 import org.ikigaidigital.application.port.out.TimeDepositRepository;
@@ -9,6 +8,8 @@ import org.ikigaidigital.application.service.UpdateBalancesService;
 import org.ikigaidigital.domain.TimeDepositCalculator;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.time.Clock;
 
 /** Domain and application classes stay framework-free, so their beans are declared here. */
 @Configuration(proxyBeanMethods = false)
