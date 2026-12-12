@@ -4,10 +4,11 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class TimeDeposit {
-    private int id;
-    private String planType;
+
+    private final int id;
+    private final String planType;
     private Double balance;
-    private LocalDate openedDate;
+    private final LocalDate openedDate;
     private LocalDate lastInterestAppliedDate;
     private final List<Withdrawal> withdrawals;
 
@@ -30,7 +31,9 @@ public class TimeDeposit {
         this.withdrawals = List.copyOf(withdrawals);
     }
 
-    public int getId() { return id; }
+    public int getId() {
+        return id;
+    }
 
     public String getPlanType() {
         return planType;
