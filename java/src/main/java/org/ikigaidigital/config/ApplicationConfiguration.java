@@ -32,7 +32,8 @@ class ApplicationConfiguration {
     }
 
     @Bean
-    UpdateBalancesUseCase updateBalancesUseCase(TimeDepositRepository repository, TimeDepositCalculator calculator) {
-        return new UpdateBalancesService(repository, calculator);
+    UpdateBalancesUseCase updateBalancesUseCase(TimeDepositRepository repository, TimeDepositCalculator calculator,
+                                                Clock clock) {
+        return new UpdateBalancesService(repository, calculator, clock);
     }
 }

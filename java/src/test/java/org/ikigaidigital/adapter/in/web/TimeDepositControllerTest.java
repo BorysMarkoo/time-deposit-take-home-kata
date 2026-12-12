@@ -15,9 +15,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
-import java.time.Clock;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -29,8 +27,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(TimeDepositController.class)
 @Import(TimeDepositControllerTest.Fakes.class)
 class TimeDepositControllerTest {
-
-    private static final LocalDate TODAY = LocalDate.of(2024, 7, 1);
 
     @Autowired
     private MockMvc mvc;
@@ -104,11 +100,13 @@ class TimeDepositControllerTest {
     }
 
     @Test
-    void updatesBalancesAsOfTodayWhenNoDateIsGiven() throws Exception {
+    void passesNoDateWhenNoneIsGiven() throws Exception {
+        updateBalances.asOfDate = LocalDate.of(2000, 1, 1);
+
         mvc.perform(post("/api/time-deposits/balance-updates"))
                 .andExpect(status().isNoContent());
 
-        assertThat(updateBalances.asOfDate).isEqualTo(TODAY);
+        assertThat(updateBalances.asOfDate).isNull();
     }
 
     @Test
@@ -143,11 +141,6 @@ class TimeDepositControllerTest {
 
     @TestConfiguration
     static class Fakes {
-
-        @Bean
-        Clock clock() {
-            return Clock.fixed(TODAY.atStartOfDay().toInstant(ZoneOffset.UTC), ZoneOffset.UTC);
-        }
 
         @Bean
         FakeGetTimeDeposits getTimeDeposits() {

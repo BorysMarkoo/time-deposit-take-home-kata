@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -28,12 +27,10 @@ class TimeDepositController {
 
     private final GetTimeDepositsUseCase getTimeDeposits;
     private final UpdateBalancesUseCase updateBalances;
-    private final Clock clock;
 
-    TimeDepositController(GetTimeDepositsUseCase getTimeDeposits, UpdateBalancesUseCase updateBalances, Clock clock) {
+    TimeDepositController(GetTimeDepositsUseCase getTimeDeposits, UpdateBalancesUseCase updateBalances) {
         this.getTimeDeposits = getTimeDeposits;
         this.updateBalances = updateBalances;
-        this.clock = clock;
     }
 
     @GetMapping
@@ -61,6 +58,6 @@ class TimeDepositController {
     void updateBalances(
             @Parameter(description = "As-of date (YYYY-MM-DD). Defaults to today on the server.", example = "2024-06-30")
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate asOfDate) {
-        updateBalances.updateBalances(asOfDate != null ? asOfDate : LocalDate.now(clock));
+        updateBalances.updateBalances(asOfDate);
     }
 }
